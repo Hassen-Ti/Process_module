@@ -1,49 +1,93 @@
-# Process module
+<div align="center">
 
-This is my first Python project, which includes a file process_app.py that groups several methods and functions to help explore DataFrames and perform visualizations.
+<img src="./assets/logo.png" alt="" width="96" height="96" />
 
-# How to Use the Code
-## You can easily integrate and try out my functions by copying the code below:
-```python
-import requests
+# Open Capture
 
-# Download the process_app.py file from my GitHub repository
-url = 'https://raw.githubusercontent.com/Hassen-Ti/Process_module/main/process_app.py'
+**Turn UI changes into review-ready PR demos.**
 
-response = requests.get(url)
+</div>
 
-with open('process_app.py', 'wb') as file:
-    file.write(response.content)
+Let your coding agent record what you built, edit it into a crisp demo video or Before/After comparison, and get it ready for your pull request — so reviewers see the change without pulling your branch.
 
-# Import the module containing my functions
-import process_app as pa
+`open-capture` is an open-source plugin for **Antigravity, Claude Code, Codex, and Cursor** (plus any MCP-capable coding agent). It records your desktop or browser, zooms into key interactions, speeds past waits, redacts sensitive data, and hands you a local draft to review before anything is posted to a PR.
 
+## See It in Action
+
+Recorded live on **ExcaliFlow** for [PR #1441 (`feat(excaliflow): optional arrow labels`)](https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1441) and posted as a [live PR demo comment](https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1441#issuecomment-7521812718):
+
+[![Watch ExcaliFlow PR #1441 demo video rendered by open-capture](./assets/demo-preview.png)](./assets/demo.mp4)
+
+▶ **[Watch full demo video (`assets/demo.mp4`)](./assets/demo.mp4)**
+
+### Before (`main`) vs. After ([PR #1441](https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1441#issuecomment-7521812718))
+
+![ExcaliFlow Before and After comparison stitched by open-capture](./assets/before-after.png)
+
+## Highlights
+
+- **Zero npm dependencies**: Pure Node.js (`>= 22`) ESM + system `ffmpeg`/`ffprobe`, with built-in PNG codec, vector font renderer, and 2D RGBA compositor.
+- **Declarative Screenplay v1**: Reproducible JSON edits with smooth zoom, synthetic cursor & click ripples, keyboard badges, `>>` speedups, captions, highlights, and cover frames.
+- **Two-pass privacy redaction**: Opaque `#111318` masks applied before resampling and again after overlays — zero pixel bleed across zooms.
+- **Multi-format export**: Render VP9 `.webm`, H.264 `.mp4`, or `.gif`, plus stitch Before/After PNGs or videos side by side.
+
+## Prerequisites
+
+- **Node.js** `>= 22`
+- **FFmpeg** and **ffprobe** on `PATH` (`brew install ffmpeg` on macOS, `sudo apt install ffmpeg` on Linux)
+- **Screen Recording permission** on macOS (for desktop/window capture)
+
+```bash
+node src/cli/index.mjs doctor --json
 ```
 
-# Using Your Own DataFrame 
-## You can test the functions with any DataFrame:
-```
-# Example with your own CSV file
-df = pd.read_csv("path/to/your/csvfile.csv")
+## Quick Start
 
-# Available functions in the module
-pa.preprocessing(df)            # Ready to use
-pa.visual(df)                   # Ready to use, but still under optimization
-pa.missing_value_manager(df)    # Ready to use, but still under optimization
-pa.url_df()                     # Under development
-pa.MachineLearn(df)             # Under development
+```bash
+cd /path/to/open-capture && npm link
 ```
-## Example: Working with the Titanic Dataset
+
+### Antigravity
+
+```bash
+mkdir -p ~/.gemini/config/plugins
+ln -s /path/to/open-capture ~/.gemini/config/plugins/open-capture
 ```
-import pandas as pd
 
-# Load Titanic dataset
-url = "https://web.stanford.edu/class/archive/cs/cs109/cs109.1166/stuff/titanic.csv"
-df = pd.read_csv(url)
+### Claude Code
 
-# Use the preprocessing function
-pa.preprocessing(df)
-
-# Try visualizing the dataset
-pa.visual(df)  # Try using it and explore the results ;)
+```bash
+claude mcp add open-capture -- open-capture mcp
+# or load as a plugin (includes skills/):
+claude --plugin-dir /path/to/open-capture
 ```
+
+### Codex
+
+```bash
+codex mcp add open-capture -- open-capture mcp
+```
+
+### Cursor or Any MCP Client
+
+```json
+{
+  "mcpServers": {
+    "open-capture": {
+      "command": "open-capture",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+## Bundled Skills
+
+| Skill | Purpose |
+| :--- | :--- |
+| [`capture-plan`](./skills/capture-plan/SKILL.md) | Drafts a 3-step shot list and checks for sensitive data. |
+| [`capture-video`](./skills/capture-video/SKILL.md) | Native OS capture or Playwright CDP browser recording. |
+| [`capture-edit`](./skills/capture-edit/SKILL.md) | `screenplay.json` authoring (zoom, speedups, captions, redactions) and frame review. |
+| [`capture-screenshot`](./skills/capture-screenshot/SKILL.md) | Capture, annotate, redact, and stitch Before/After screenshots. |
+| [`capture-share`](./skills/capture-share/SKILL.md) | Format and upload user-approved media to GitHub PRs and GitLab MRs. |
+| [`capture-pr-offer`](./skills/capture-pr-offer/SKILL.md) | Local PR visual-change heuristics and `ask` / `always` / `never` preferences. |
